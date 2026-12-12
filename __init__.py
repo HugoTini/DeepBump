@@ -41,7 +41,11 @@ def get_dependencies_path():
 # Python dependencies management helpers from :
 # https://github.com/robertguetzkow/blender-python-examples/tree/master/add_ons/install_dependencies
 Dependency = namedtuple('Dependency', ['module', 'package', 'name'])
-dependencies = (Dependency(module='onnxruntime', package='onnxruntime==1.15.1', name='ort'),
+# The legacy release has no wheels for Python 3.12 or 3.13.
+onnxruntime_package = (
+    'onnxruntime==1.23.2' if sys.version_info >= (3, 12) else 'onnxruntime==1.15.1'
+)
+dependencies = (Dependency(module='onnxruntime', package=onnxruntime_package, name='ort'),
                 Dependency(module='numpy', package=None, name='np'))
 dependencies_installed = False
 
